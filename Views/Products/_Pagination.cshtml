@@ -1,0 +1,27 @@
+﻿@model ProductViewModel
+@{
+    var current = Model.Filter.Page;
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav id="pagination" class="mt-4" aria-label="Phân trang">
+        <ul class="pagination justify-content-center flex-wrap">
+            <li class="page-item @(current == 1 ? "disabled" : "")">
+                <a class="page-link" asp-controller="Products" asp-action="Index"
+                   asp-all-route-data="Model.Filter.ToRouteData(current - 1)">Trước</a>
+            </li>
+            @for (var i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == current ? "active" : "")">
+                    <a class="page-link" asp-controller="Products" asp-action="Index"
+                       asp-all-route-data="Model.Filter.ToRouteData(i)">@i</a>
+                </li>
+            }
+            <li class="page-item @(current == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-controller="Products" asp-action="Index"
+                   asp-all-route-data="Model.Filter.ToRouteData(current + 1)">Sau</a>
+            </li>
+        </ul>
+    </nav>
+}
