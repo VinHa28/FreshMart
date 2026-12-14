@@ -1,0 +1,29 @@
+﻿@model List<Category>
+@inject IWebHostEnvironment Env
+
+<section class="py-5 overflow-hidden">
+    <div class="container-lg">
+        <div class="section-header d-flex flex-wrap justify-content-between mb-5">
+            <div class="swiper-buttons">
+                <button class="swiper-prev category-carousel-prev btn btn-yellow">❮</button>
+                <button class="swiper-next category-carousel-next btn btn-yellow">❯</button>
+            </div>
+        </div>
+
+        <div class="category-carousel swiper">
+            <div class="swiper-wrapper">
+                @for (var i = 0; i < Model.Count; i++)
+                {
+                    var category = Model[i];
+                    var fallback = $"category-thumb-{i % 8 + 1}.jpg";
+                    <a asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.CategoryId"
+                       class="nav-link swiper-slide text-center">
+                        <img src="@Url.Content(ImageHelper.Path(Env, "categories", category.Image, fallback))"
+                             class="rounded-circle" alt="@category.CategoryName">
+                        <h4 class="fs-6 mt-3 fw-normal category-title">@category.CategoryName</h4>
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</section>

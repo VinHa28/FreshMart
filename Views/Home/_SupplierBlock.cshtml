@@ -1,0 +1,24 @@
+﻿@model List<Supplier>
+@inject IWebHostEnvironment Env
+
+<section class="py-5">
+    <div class="container-lg">
+        <h2 class="section-title mb-4">Nhà cung cấp</h2>
+        <div class="row row-cols-2 row-cols-md-4 g-3">
+            @foreach (var supplier in Model)
+            {
+                <div class="col">
+                    <a asp-controller="Products" asp-action="Index" asp-route-supplierId="@supplier.SupplierId"
+                       class="card h-100 p-3 text-center text-decoration-none">
+                        @if (!string.IsNullOrEmpty(supplier.Logo))
+                        {
+                            <img src="@Url.Content(ImageHelper.Path(Env, "suppliers", supplier.Logo, "logo.png"))"
+                                 alt="@supplier.CompanyName" class="img-fluid mx-auto">
+                        }
+                        <span class="text-dark">@supplier.CompanyName</span>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
