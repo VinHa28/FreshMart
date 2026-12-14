@@ -9,6 +9,6 @@
         public decimal DiscountPercent { get; set; }
         public int StockQuantity { get; set; }
         public decimal UnitPrice { get; set; }
-        public decimal SalePrice => UnitPrice * (100 - DiscountPercent);
+        public decimal SalePrice => UnitPrice * (100 - DiscountPercent) / 100;
     }
 }

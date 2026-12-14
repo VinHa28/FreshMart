@@ -32,8 +32,8 @@ namespace FreshMart.Controllers
                 },
                 Discounted = new ProductSectionViewModel
                 {
-                    Id = "featured-products",
-                    Title = "Sản phẩm đặc biệt",
+                    Id = "discounted-products",
+                    Title = "Đang giảm giá",
                     Products = await ToCardsAsync(activeProducts
                         .Where(p => p.DiscountPercent > 0)
                         .OrderByDescending(p => p.DiscountPercent))
