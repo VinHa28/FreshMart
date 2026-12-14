@@ -22,7 +22,6 @@ namespace FreshMart.ViewComponents
             })
             .ToListAsync();
 
-
             return View(items);
         }
 

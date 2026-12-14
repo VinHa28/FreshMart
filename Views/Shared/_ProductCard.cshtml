@@ -1,0 +1,44 @@
+﻿@using System.Globalization
+@model ProductCardViewModel
+@inject IWebHostEnvironment Env
+@{
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+    var fallback = $"product-thumb-{Model.ProductId % 30 + 1}.png";
+}
+
+<div class="product-item">
+    <figure>
+        <a asp-controller="Products" asp-action="Detail" asp-route-id="@Model.ProductId">
+            <img src="@Url.Content(ImageHelper.Path(Env, "products", Model.Image, fallback))"
+                 alt="@Model.ProductName" class="tab-image">
+        </a>
+    </figure>
+    <div class="d-flex flex-column text-center">
+        <h3 class="fs-6 fw-normal">@Model.ProductName</h3>
+
+        <div class="d-flex justify-content-center align-items-center gap-2">
+            @if (Model.DiscountPercent > 0)
+            {
+                <del>@Model.UnitPrice.ToString("N0", vi)₫</del>
+            }
+            <span class="text-dark fw-semibold">@Model.SalePrice.ToString("N0", vi)₫</span>
+            @if (Model.DiscountPercent > 0)
+            {
+                <span class="badge border border-dark-subtle text-body-tertiary">-@Model.DiscountPercent.ToString("0.##")%</span>
+            }
+        </div>
+
+        <div class="p-3">
+            @if (Model.StockQuantity > 0)
+            {
+                <button type="button" class="btn btn-primary rounded-1 w-100">
+                    <svg width="18" height="18"><use xlink:href="#cart"></use></svg> Thêm vào giỏ
+                </button>
+            }
+            else
+            {
+                <button type="button" class="btn btn-secondary rounded-1 w-100" disabled>Hết hàng</button>
+            }
+        </div>
+    </div>
+</div>

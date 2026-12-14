@@ -1,0 +1,28 @@
+﻿@model List<Banner>
+@inject IWebHostEnvironment Env
+
+@if (Model.Any())
+{
+    <section class="py-3">
+        <div class="container-lg">
+            <div class="main-swiper swiper">
+                <div class="swiper-wrapper">
+                    @foreach (var banner in Model)
+                    {
+                        var image = Url.Content(ImageHelper.Path(Env, "banners", banner.Image, "banner-1.jpg"));
+
+                        <div class="swiper-slide">
+                            <div class="d-flex align-items-center p-5 rounded-4"
+                                 style="min-height: 420px; background: url('@image') center / cover no-repeat;">
+                                <div>
+                                    <h2 class="display-4 fw-bold">@banner.Title</h2>
+                                    <a href="@(banner.LinkUrl ?? "#")" class="btn btn-primary rounded-pill px-4 py-3 mt-3">Mua ngay</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+}
