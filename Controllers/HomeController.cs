@@ -5,6 +5,7 @@ using FreshMart.ViewModels.Products;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
+using FreshMart.Helpers;
 
 namespace FreshMart.Controllers
 {
@@ -45,15 +46,7 @@ namespace FreshMart.Controllers
 
         private static Task<List<ProductCardViewModel>> ToCardsAsync(IQueryable<Product> query)
         {
-            return query.Take(MaxProducts).Select(p => new ProductCardViewModel
-            {
-                ProductId = p.ProductId,
-                ProductName = p.ProductName,
-                Image = p.Image,
-                UnitPrice = p.UnitPrice,
-                DiscountPercent = p.DiscountPercent,
-                StockQuantity = p.StockQuantity,
-            }).ToListAsync();
+            return query.Take(MaxProducts).SelectCard().ToListAsync();
         }
 
         public IActionResult Privacy()

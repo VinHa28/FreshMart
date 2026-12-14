@@ -1,0 +1,80 @@
+﻿@model ProductViewModel
+@{
+    ViewData["Title"] = "Sản phẩm";
+    var filter = Model.Filter;
+}
+
+<section class="py-5">
+    <div class="container-lg">
+        <h2 class="section-title mb-4">Sản phẩm</h2>
+
+        <form asp-controller="Products" asp-action="Index" method="get" class="row g-2 mb-4">
+            <input type="hidden" name="q" value="@filter.Q" />
+            <div class="col-md-3">
+                <select name="categoryId" class="form-select">
+                    <option value="">Tất cả loại hàng</option>
+                    @foreach (var item in Model.Categories)
+                    {
+                        <option value="@item.Value" selected="@(item.Value == filter.CategoryId?.ToString())">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select name="supplierId" class="form-select">
+                    <option value="">Tất cả nhà cung cấp</option>
+                    @foreach (var item in Model.Suppliers)
+                    {
+                        <option value="@item.Value" selected="@(item.Value == filter.SupplierId?.ToString())">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select name="sort" class="form-select">
+                    <option value="">Mới nhất</option>
+                    <option value="price_asc" selected="@(filter.Sort == "price_asc")">Giá tăng dần</option>
+                    <option value="price_desc" selected="@(filter.Sort == "price_desc")">Giá giảm dần</option>
+                    <option value="views" selected="@(filter.Sort == "views")">Xem nhiều</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-fill">Lọc</button>
+                <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
+            </div>
+        </form>
+
+        @if (!string.IsNullOrWhiteSpace(filter.Q))
+        {
+            <p>Kết quả tìm kiếm cho <strong>“@filter.Q”</strong></p>
+        }
+
+        @if (Model.TotalItems == 0)
+        {
+            <div class="alert alert-warning">Không tìm thấy sản phẩm nào phù hợp.</div>
+        }
+        else
+        {
+            <p class="text-body-secondary">@Model.TotalItems sản phẩm</p>
+
+            <div id="product-grid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+                <partial name="_ProductGridItems" model="Model.Products" />
+            </div>
+
+            @if (filter.Page < Model.TotalPages)
+            {
+                <div class="text-center mt-4">
+                    <button type="button" id="load-more" class="btn btn-outline-primary rounded-pill px-5"
+                            data-url="@Url.Action("LoadMore", "Products", filter.ToRouteData(filter.Page + 1))"
+                            data-page="@(filter.Page + 1)" data-total="@Model.TotalPages">
+                        Tải thêm
+                    </button>
+                </div>
+            }
+
+            <partial name="_Pagination" model="Model" />
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/products.js" asp-append-version="true"></script>
+}

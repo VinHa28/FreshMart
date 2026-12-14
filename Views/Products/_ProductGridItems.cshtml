@@ -1,0 +1,8 @@
+﻿@model List<ProductCardViewModel>
+
+@foreach (var product in Model)
+{
+    <div class="col">
+        <partial name="_ProductCard" model="product" />
+    </div>
+}
