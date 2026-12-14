@@ -1,0 +1,22 @@
+﻿@model List<CategoryMenuItem>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar">
+    <div class="offcanvas-header justify-content-between">
+        <h4 class="fw-normal text-uppercase fs-6">Loại hàng</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-end menu-list list-unstyled d-flex gap-md-3 mb-0">
+            @foreach (var item in Model)
+            {
+                <li class="nav-item border-dashed">
+                    <a class="nav-link d-flex justify-content-between text-dark p-2"
+                       asp-controller="Products" asp-action="Index" asp-route-categoryId="@item.CategoryId">
+                        <span>@item.CategoryName</span>
+                        <span class="badge bg-secondary rounded-pill">@item.ProductCount</span>
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
