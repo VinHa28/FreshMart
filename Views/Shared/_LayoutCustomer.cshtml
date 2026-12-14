@@ -14,6 +14,7 @@
 <body>
     <partial name="_Icons" />
     <partial name="_CartOffcanvas" />
+    @await Component.InvokeAsync("CategoryMenu")
     <partial name="_Header" />
     @RenderBody()
     <partial name="_Footer" />
